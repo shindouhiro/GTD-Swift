@@ -2,29 +2,18 @@ import SwiftUI
 
 // MARK: - Design System matching Web GTD
 enum GTDTheme {
-    // Background gradient: from-slate-900 via-purple-900 to-slate-900
-    static let backgroundGradient = LinearGradient(
-        colors: [
-            Color(red: 0.06, green: 0.09, blue: 0.16),   // slate-900
-            Color(red: 0.34, green: 0.11, blue: 0.36),   // purple-900
-            Color(red: 0.06, green: 0.09, blue: 0.16),   // slate-900
-        ],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
-
     // Accent: indigo-to-purple gradient
     static let accentGradient = LinearGradient(
         colors: [
-            Color(red: 0.39, green: 0.40, blue: 0.95),   // indigo-500
-            Color(red: 0.66, green: 0.33, blue: 0.97),   // purple-500
+            Color(hex: "6366f1") ?? .indigo,  // indigo-500
+            Color(hex: "a855f7") ?? .purple,  // purple-500
         ],
         startPoint: .leading,
         endPoint: .trailing
     )
 
-    // Card: bg-white/10 backdrop-blur-lg border-white/20
-    static let cardBackground = Color.white.opacity(0.08)
+    // Card: bg-white/[0.03] backdrop-blur-2xl border-white/10
+    static let cardBackground = Color.white.opacity(0.04)
     static let cardBorder = Color.white.opacity(0.12)
 
     // Text colors
@@ -33,13 +22,13 @@ enum GTDTheme {
     static let textTertiary = Color.white.opacity(0.4)
 
     // Specific colors
-    static let indigo = Color(red: 0.39, green: 0.40, blue: 0.95)
-    static let purple = Color(red: 0.66, green: 0.33, blue: 0.97)
-    static let green = Color(red: 0.13, green: 0.73, blue: 0.45)
-    static let orange = Color(red: 0.96, green: 0.62, blue: 0.04)
-    static let red = Color(red: 0.94, green: 0.27, blue: 0.27)
-    static let pink = Color(red: 0.93, green: 0.28, blue: 0.60)
-    static let cyan = Color(red: 0.02, green: 0.71, blue: 0.83)
+    static let indigo = Color(hex: "6366f1") ?? .indigo
+    static let purple = Color(hex: "a855f7") ?? .purple
+    static let green = Color(hex: "22c55e") ?? .green
+    static let orange = Color(hex: "f97316") ?? .orange
+    static let red = Color(hex: "ef4444") ?? .red
+    static let pink = Color(hex: "ec4899") ?? .pink
+    static let cyan = Color(hex: "06b6d4") ?? .cyan
 
     // Pill button
     static let pillBackground = Color.black.opacity(0.4)
@@ -59,6 +48,37 @@ enum GTDTheme {
     // Animation
     static let spring = Animation.spring(response: 0.35, dampingFraction: 0.75)
     static let quick = Animation.easeInOut(duration: 0.2)
+    
+    // Background corresponding to Tailwind radial gradient
+    @ViewBuilder
+    static var appBackground: some View {
+        ZStack {
+            Color(hex: "0f172a") ?? .black // slate-900 base
+            
+            // Top Right purple glow (via-purple-900/20)
+            RadialGradient(
+                colors: [
+                    (Color(hex: "581c87") ?? .purple).opacity(0.4),
+                    Color.clear
+                ],
+                center: .topTrailing,
+                startRadius: 100,
+                endRadius: 900
+            )
+            
+            // Bottom Left subtle indigo glow for balance
+            RadialGradient(
+                colors: [
+                    (Color(hex: "6366f1") ?? .indigo).opacity(0.15),
+                    Color.clear
+                ],
+                center: .bottomLeading,
+                startRadius: 50,
+                endRadius: 700
+            )
+        }
+        .ignoresSafeArea()
+    }
 }
 
 // MARK: - Glass Card Modifier
@@ -69,18 +89,20 @@ struct GlassCard: ViewModifier {
         content
             .padding(padding)
             .background {
-                RoundedRectangle(cornerRadius: GTDTheme.radiusXL)
+                RoundedRectangle(cornerRadius: GTDTheme.radiusXL, style: .continuous)
                     .fill(.ultraThinMaterial)
+                    .environment(\.colorScheme, .dark) // 强制使用深色 Material 避免浅色模式下泛白
                     .overlay {
-                        RoundedRectangle(cornerRadius: GTDTheme.radiusXL)
+                        RoundedRectangle(cornerRadius: GTDTheme.radiusXL, style: .continuous)
                             .fill(GTDTheme.cardBackground)
                     }
                     .overlay {
-                        RoundedRectangle(cornerRadius: GTDTheme.radiusXL)
+                        RoundedRectangle(cornerRadius: GTDTheme.radiusXL, style: .continuous)
                             .strokeBorder(GTDTheme.cardBorder, lineWidth: 1)
+                            .blendMode(.screen)
                     }
             }
-            .shadow(color: .black.opacity(0.3), radius: 20, y: 10)
+            .shadow(color: .black.opacity(0.4), radius: 30, y: 15)
     }
 }
 

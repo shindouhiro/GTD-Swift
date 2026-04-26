@@ -121,18 +121,25 @@ struct TaskTableView: View {
 
                 // Table Rows
                 ForEach(filteredTodos) { todo in
-                    tableRow(todo: todo)
+                    TaskTableRowView(todo: todo)
                 }
             }
         }
         .glassCard(padding: 0)
         .padding(.horizontal, 0)
     }
+}
 
-    private func tableRow(todo: GTDItem) -> some View {
+// MARK: - Task Table Row
+struct TaskTableRowView: View {
+    @Bindable var todo: GTDItem
+    @Environment(\.modelContext) private var modelContext
+    @State private var isHovering = false
+    
+    var body: some View {
         let category = GTDCategory.defaults.first { $0.id == todo.categoryId }
 
-        return HStack(spacing: 0) {
+        HStack(spacing: 0) {
             // Checkbox + Text
             HStack(spacing: 12) {
                 Button {
@@ -187,14 +194,20 @@ struct TaskTableView: View {
             } label: {
                 Image(systemName: "trash")
                     .font(.caption)
-                    .foregroundStyle(Color.white.opacity(0.2))
+                    .foregroundStyle(isHovering ? GTDTheme.red.opacity(0.8) : Color.white.opacity(0.2))
             }
             .buttonStyle(.plain)
             .frame(width: 80)
+            .opacity(isHovering ? 1.0 : 0.0) // 模仿 opacity-0 group-hover:opacity-100
         }
         .padding(.horizontal, GTDTheme.spacingXL)
         .padding(.vertical, GTDTheme.spacingMD)
-        .background(Color.white.opacity(0.001)) // for hover
+        .background(isHovering ? Color.white.opacity(0.05) : Color.white.opacity(0.001))
+        .onHover { hovering in
+            withAnimation(.easeInOut(duration: 0.15)) {
+                isHovering = hovering
+            }
+        }
         .overlay(alignment: .bottom) {
             Divider().overlay(Color.white.opacity(0.05))
         }

@@ -9,8 +9,7 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             // Background gradient matching web: from-slate-900 via-purple-900 to-slate-900
-            GTDTheme.backgroundGradient
-                .ignoresSafeArea()
+            GTDTheme.appBackground
 
             ScrollView {
                 VStack(spacing: GTDTheme.spacingXL) {
@@ -38,6 +37,7 @@ struct ContentView: View {
             }
         }
         .frame(minWidth: 900, minHeight: 600)
+        .preferredColorScheme(.dark)
         .onAppear { addSampleDataIfEmpty() }
     }
 
