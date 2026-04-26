@@ -10,8 +10,8 @@ struct GTDApp: App {
             ContentView()
                 .environment(appState)
         }
-        .modelContainer(for: [GTDItem.self, GTDProject.self])
-        .defaultSize(width: 1100, height: 720)
+        .modelContainer(for: [GTDItem.self])
+        .defaultSize(width: 1200, height: 800)
 
         #if os(macOS)
         Settings {

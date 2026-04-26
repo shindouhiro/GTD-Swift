@@ -7,37 +7,29 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		08D8BDCDAA085B43C7065320 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8290DBB2AE47D3FABC65A3B5 /* TaskDetailView.swift */; };
 		1952B53C57C66B74AD99250D /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86BC1486BA0FFA534E15EB1B /* Enums.swift */; };
-		31826C856B1E61E8E91EF92A /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6840A2E56A15B25112FEFBF5 /* SidebarView.swift */; };
-		40835F36D0BE8462F39C58A5 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0A68A088B287297444AA094 /* EmptyStateView.swift */; };
-		420904FD8586F319504A017A /* TaskRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38776224D53ADADC396E1E71 /* TaskRowView.swift */; };
-		4266D2C212ABF616199FB6EE /* GTDProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EE9D458AEEEA19FE964AF09 /* GTDProject.swift */; };
+		21DFAEA0CF130C4D0A4EF045 /* TaskTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F690712899AE9FAC26B9FE9 /* TaskTableView.swift */; };
+		368301991ED14FE8C66E8B15 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC71EC6A9254DAF5EF42A983 /* StatisticsView.swift */; };
 		4D6159DD834730659D8AE0E3 /* GTDItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4947AFF4F0C6303759A63D /* GTDItem.swift */; };
 		518533AD0BAA3CC374C804D5 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3A207F9E06C86C1F92FF194 /* Theme.swift */; };
-		589F976A9E1B5D0F2C43D91D /* AddItemSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C8C97FC3116AA8559A871D /* AddItemSheet.swift */; };
-		8DF8261FA901AD5B7F1FD022 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 732BD10CA0A6FCF02837C6C7 /* TaskListView.swift */; };
 		9C75ECFC6DBE748B314ED403 /* GTDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EBDD16C4878E735E938C03 /* GTDApp.swift */; };
 		A9255692F504563A5872FB4A /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3C6203F262F8ADD6CDD399 /* Extensions.swift */; };
 		AE5E22F48959EBD48B9354AF /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E55D2876DEF2DDDA463931D /* AppState.swift */; };
+		B05351198F764EFACDA7ABC7 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7E571775A09462CEDE0C2F /* CalendarView.swift */; };
 		D0262E85A1D6D6F7CAB1675D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBCEC8A19A7DE55619F085D1 /* ContentView.swift */; };
 		DFED2857C4252D0098379714 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 986607DC66A549CD7F871F9B /* SettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0F690712899AE9FAC26B9FE9 /* TaskTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskTableView.swift; sourceTree = "<group>"; };
 		2112BC75A07972C5661F483A /* GTD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GTD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		30EBDD16C4878E735E938C03 /* GTDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GTDApp.swift; sourceTree = "<group>"; };
-		38776224D53ADADC396E1E71 /* TaskRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRowView.swift; sourceTree = "<group>"; };
-		6840A2E56A15B25112FEFBF5 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
-		732BD10CA0A6FCF02837C6C7 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
-		7EE9D458AEEEA19FE964AF09 /* GTDProject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GTDProject.swift; sourceTree = "<group>"; };
-		8290DBB2AE47D3FABC65A3B5 /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
 		86BC1486BA0FFA534E15EB1B /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
 		8E55D2876DEF2DDDA463931D /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		986607DC66A549CD7F871F9B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		AC71EC6A9254DAF5EF42A983 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
 		CB3C6203F262F8ADD6CDD399 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
-		E0A68A088B287297444AA094 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
-		E2C8C97FC3116AA8559A871D /* AddItemSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddItemSheet.swift; sourceTree = "<group>"; };
+		CD7E571775A09462CEDE0C2F /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
 		E3A207F9E06C86C1F92FF194 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		EB4947AFF4F0C6303759A63D /* GTDItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GTDItem.swift; sourceTree = "<group>"; };
 		EBCEC8A19A7DE55619F085D1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -47,14 +39,11 @@
 		3DD0927D51F0181A4043ABCA /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				E2C8C97FC3116AA8559A871D /* AddItemSheet.swift */,
+				CD7E571775A09462CEDE0C2F /* CalendarView.swift */,
 				EBCEC8A19A7DE55619F085D1 /* ContentView.swift */,
-				E0A68A088B287297444AA094 /* EmptyStateView.swift */,
 				986607DC66A549CD7F871F9B /* SettingsView.swift */,
-				6840A2E56A15B25112FEFBF5 /* SidebarView.swift */,
-				8290DBB2AE47D3FABC65A3B5 /* TaskDetailView.swift */,
-				732BD10CA0A6FCF02837C6C7 /* TaskListView.swift */,
-				38776224D53ADADC396E1E71 /* TaskRowView.swift */,
+				AC71EC6A9254DAF5EF42A983 /* StatisticsView.swift */,
+				0F690712899AE9FAC26B9FE9 /* TaskTableView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -64,7 +53,6 @@
 			children = (
 				86BC1486BA0FFA534E15EB1B /* Enums.swift */,
 				EB4947AFF4F0C6303759A63D /* GTDItem.swift */,
-				7EE9D458AEEEA19FE964AF09 /* GTDProject.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -180,20 +168,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				589F976A9E1B5D0F2C43D91D /* AddItemSheet.swift in Sources */,
 				AE5E22F48959EBD48B9354AF /* AppState.swift in Sources */,
+				B05351198F764EFACDA7ABC7 /* CalendarView.swift in Sources */,
 				D0262E85A1D6D6F7CAB1675D /* ContentView.swift in Sources */,
-				40835F36D0BE8462F39C58A5 /* EmptyStateView.swift in Sources */,
 				1952B53C57C66B74AD99250D /* Enums.swift in Sources */,
 				A9255692F504563A5872FB4A /* Extensions.swift in Sources */,
 				9C75ECFC6DBE748B314ED403 /* GTDApp.swift in Sources */,
 				4D6159DD834730659D8AE0E3 /* GTDItem.swift in Sources */,
-				4266D2C212ABF616199FB6EE /* GTDProject.swift in Sources */,
 				DFED2857C4252D0098379714 /* SettingsView.swift in Sources */,
-				31826C856B1E61E8E91EF92A /* SidebarView.swift in Sources */,
-				08D8BDCDAA085B43C7065320 /* TaskDetailView.swift in Sources */,
-				8DF8261FA901AD5B7F1FD022 /* TaskListView.swift in Sources */,
-				420904FD8586F319504A017A /* TaskRowView.swift in Sources */,
+				368301991ED14FE8C66E8B15 /* StatisticsView.swift in Sources */,
+				21DFAEA0CF130C4D0A4EF045 /* TaskTableView.swift in Sources */,
 				518533AD0BAA3CC374C804D5 /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -2,13 +2,12 @@ import SwiftUI
 
 @Observable
 final class AppState {
-    var selectedSection: SidebarSection = .inbox
-    var selectedItem: GTDItem?
-    var isAddingItem = false
-    var isAddingProject = false
+    var viewMode: ViewMode = .calendar
+    var dateFilter: DateFilterType = .today
+    var selectedDate: Date? = Date()
+    var selectedCategoryId: String?
+    var isAddingTodo = false
+    var newTodoText = ""
+    var newTodoCategoryId: String?
     var searchText = ""
-    var selectedProject: GTDProject?
-
-    // Quick add
-    var quickAddTitle = ""
 }

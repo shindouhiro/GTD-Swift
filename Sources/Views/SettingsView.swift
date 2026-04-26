@@ -1,27 +1,16 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @AppStorage("appearance") private var appearance: String = "system"
-
     var body: some View {
         TabView {
-            generalSettings
-                .tabItem {
-                    Label("通用", systemImage: "gear")
-                }
+            Form {
+                Text("GTD Task Manager v1.0")
+                    .font(.headline)
+            }
+            .formStyle(.grouped)
+            .padding()
+            .tabItem { Label("关于", systemImage: "info.circle") }
         }
         .frame(width: 400, height: 200)
-    }
-
-    private var generalSettings: some View {
-        Form {
-            Picker("外观", selection: $appearance) {
-                Text("跟随系统").tag("system")
-                Text("浅色").tag("light")
-                Text("深色").tag("dark")
-            }
-        }
-        .formStyle(.grouped)
-        .padding()
     }
 }
